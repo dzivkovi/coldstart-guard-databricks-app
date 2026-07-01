@@ -1,0 +1,13 @@
+# Databricks Apps config. Runs the FastAPI app with uvicorn (no MLflow, no Model Serving).
+# Databricks Apps serve the process on the platform-provided port; 8000 is the convention.
+command:
+  - uvicorn
+  - app.main:app
+  - --host
+  - 0.0.0.0
+  - --port
+  - "8000"
+
+env:
+  - name: BACKEND_MODE
+    value: mock
